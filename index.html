@@ -572,18 +572,18 @@ th.col-sticky {
 <div class="card">
   <h1>🏠 苗栗店 - 麥德加專業饅頭</h1>
   <div class="subtitle">智慧輪休排班與人力檢核系統</div>
-  
+
   <div class="date-selector">
-    民國 
+    民國
     <select id="yearSelect">
       <option value="115" selected>115</option>
       <option value="116">116</option>
     </select> 年
     <select id="monthSelect">
-      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
       <option value="4">4</option><option value="5">5</option><option value="6">6</option>
       <option value="7">7</option><option value="8">8</option><option value="9">9</option>
-      <option value="10" selected>10</option><option value="11">11</option><option value="12">12</option>
+      <option value="10">10</option><option value="11">11</option><option value="12">12</option>
     </select> 月
   </div>
 
@@ -599,7 +599,7 @@ th.col-sticky {
 </div>
 
 <div style="margin-bottom: 8px; font-weight: bold; color: #6e3a1e;">
-  苗栗店 - 麥德加專業饅頭 <span id="displayYear">115</span> 年 <span id="displayMonth">10</span> 月 輪休排班表
+  苗栗店 - 麥德加專業饅頭 <span id="displayYear">115</span> 年 <span id="displayMonth">1</span> 月 輪休排班表
 </div>
 
 <div class="table-container" id="mainTableArea">
@@ -651,12 +651,12 @@ th.col-sticky {
       <button class="modal-close" onclick="closeRuleModal()">✕</button>
     </div>
     <div class="modal-body">
-      
+
       <!-- 人員休假互斥 -->
       <div class="rule-section">
         <div class="rule-section-title">🤼 人員休假互斥規則</div>
         <div class="rule-section-desc">設定兩人不能同一天休假</div>
-        
+
         <div class="mutex-box">
           <select id="mutexA"></select>
           與
@@ -681,7 +681,7 @@ th.col-sticky {
   </div>
 </div>
 
-<!-- 新增人員彈窗 Modal（避免使用原生 prompt） -->
+<!-- 新增人員彈窗 Modal -->
 <div class="modal-overlay" id="addStaffModal">
   <div class="modal-content" style="max-width: 360px;">
     <div class="modal-header">
@@ -700,7 +700,7 @@ th.col-sticky {
 </div>
 
 <script>
-// 預設人員名單（含指定 type 與月休天數限制開關）
+// 人員名單設定
 let staffList = [
   { name: "全明正", type: "normal", minRest: 0, maxRest: 0, enableLimits: true },
   { name: "吳駿毅", type: "ramen", minRest: 0, maxRest: 0, enableLimits: true },
@@ -723,14 +723,13 @@ let mutexRules = [
   { a: "阿文", b: "阿勳" }
 ];
 
-// 各月份原始排班資料結構：scheduleData[monthKey][staffName][day]
 let scheduleData = {};
 let cellElements = {};
 let btnElements = {};
 let activeHighlightedStaff = null;
 const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
 
-// 各班別循環選項
+// 各班別選項
 const amingShifts = ["", "休", "03:00~07:00", "03:00~07:00\n發麵休息", "10:00~14:00"];
 const hsiaofangShifts = ["", "休", "03:00~10:00", "03:00~12:00", "02:30~10:00"];
 const managerShifts = ["", "支援"];
@@ -742,7 +741,6 @@ const standardShifts = ["", "休"];
 const baseWorkingStaffNames = ["全明正", "吳駿毅", "阿文", "鐘孝謙", "阿勳", "阿志", "阿華"];
 const defaultStaffNamesSet = new Set(staffList.map(s => s.name));
 
-// 顯示底部提示訊息
 function showToast(msg) {
   const t = document.getElementById('toastMsg');
   t.innerText = msg;
@@ -752,6 +750,7 @@ function showToast(msg) {
 
 window.onload = function() {
   try {
+    updateTitle();
     initTable();
     renderRulesModal();
     runAudit();
@@ -800,7 +799,7 @@ function getStartDayOfWeek() {
   return new Date(gregorianYear, month - 1, 1).getDay();
 }
 
-// 取得上個月最後一天的排班原始值（供跨月隔日顯示「師」使用）
+// 取得上個月最後一天排班原始值（跨月判斷「師」）
 function getPrevMonthLastDayVal(staffName) {
   let y = parseInt(document.getElementById('yearSelect').value, 10);
   let m = parseInt(document.getElementById('monthSelect').value, 10);
@@ -818,7 +817,7 @@ function getPrevMonthLastDayVal(staffName) {
   return "";
 }
 
-// 取得單日有效顯示值：當吳駿毅或全明正排「休」時，另一人當天或隔天若為空白則顯示「師」
+// 吳駿毅與全明正其中一人排「休」時，另一人當天與隔天顯示「師」
 function getEffectiveCellValue(staffName, day) {
   const monthKey = getMonthKey();
   const rawVal = (scheduleData[monthKey] && scheduleData[monthKey][staffName])
@@ -846,7 +845,6 @@ function getEffectiveCellValue(staffName, day) {
   return rawVal;
 }
 
-// 計算員工當月累計排休/支援天數（以原始設定為準，「師」視為上班不算休假）
 function getStaffCurrentRestDays(staffName) {
   const monthKey = getMonthKey();
   const daysInMonth = getDaysInCurrentMonth();
@@ -860,14 +858,13 @@ function getStaffCurrentRestDays(staffName) {
   return count;
 }
 
-// 判斷當日阿文是否為「送貨」
 function isAwenDeliveringOnDay(day) {
   const monthKey = getMonthKey();
   const val = scheduleData[monthKey] && scheduleData[monthKey]['阿文'] ? scheduleData[monthKey]['阿文'][day] : "";
   return val === '送貨';
 }
 
-// 判斷兩人之間的休假互斥在當日是否生效（阿文排「送貨」時解除鐘孝謙與謝嘉昌互斥）
+// 阿文排「送貨」時解除鐘孝謙與謝嘉昌同時休假互斥
 function isMutexEffective(nameA, nameB, day) {
   const isZhongXiePair =
     (nameA === '鐘孝謙' && nameB === '謝嘉昌') ||
@@ -878,7 +875,7 @@ function isMutexEffective(nameA, nameB, day) {
   return true;
 }
 
-// 判斷員工當日是否計入「當日上班人數」
+// 當日上班人員計算規則
 function isStaffWorkingOnDay(staff, day) {
   const monthKey = getMonthKey();
   const val = scheduleData[monthKey] && scheduleData[monthKey][staff.name] ? scheduleData[monthKey][staff.name][day] : "";
@@ -905,7 +902,6 @@ function getDailyWorkCount(day) {
   return count;
 }
 
-// 初始化排班主表格
 function initTable() {
   const headerRowName = document.getElementById('headerRowName');
   const headerRowDay = document.getElementById('headerRowDay');
