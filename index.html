@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>苗栗店 - 麥德加專業饅頭 輪休排班管理系統</title>
 
-<!-- 引入 HTML 轉 PDF 必備套件 -->
+<!-- 引入 HTML 轉 PDF 套件 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -26,8 +26,8 @@
   --fa-text: #9a3412;
   --shi-bg: #f3e8ff;
   --shi-text: #6b21a8;
-  --assistant-bg: #fce7f3;
-  --assistant-text: #9d174d;
+  --assistant-bg: #e0e7ff;
+  --assistant-text: #3730a3;
   --alert-bg: #fee2e2;
   --alert-text: #991b1b;
   --summary-bg: #fef9c3;
@@ -53,7 +53,7 @@ body {
   padding: 15px;
   border-radius: 12px;
   margin-bottom: 15px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .card h1 {
@@ -76,7 +76,7 @@ body {
   gap: 6px;
   font-size: 0.95rem;
   margin-bottom: 12px;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.15);
   padding: 6px 12px;
   border-radius: 8px;
   width: fit-content;
@@ -88,6 +88,7 @@ body {
   border: none;
   font-size: 0.95rem;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .btn-group {
@@ -112,7 +113,7 @@ body {
 .btn-save { background: #2563eb; color: white; }
 .btn-clear { background: #dc2626; color: white; }
 .btn-rule { background: #d97706; color: white; }
-.btn-export { background: #7c3aed; color: white; }
+.btn-export { background: #b45309; color: white; }
 
 .notice-box {
   background: #fef3c7;
@@ -122,14 +123,14 @@ body {
   border-radius: 8px;
   font-size: 0.85rem;
   margin-bottom: 12px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .table-container {
   overflow-x: auto;
   background: white;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--border-color);
 }
 
@@ -158,10 +159,10 @@ th {
   background: white;
   z-index: 2;
   font-weight: bold;
-  width: 75px !important;
-  min-width: 75px !important;
-  max-width: 75px !important;
-  box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
   vertical-align: middle;
   text-align: center;
   padding: 4px 2px;
@@ -187,7 +188,7 @@ th {
   border: none;
   border-radius: 4px;
   font-size: 0.65rem;
-  padding: 2px 4px;
+  padding: 2px 5px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -201,18 +202,18 @@ th.col-sticky {
   z-index: 3;
   writing-mode: horizontal-tb;
   font-size: 0.75rem;
-  width: 75px !important;
-  min-width: 75px !important;
+  width: 78px !important;
+  min-width: 78px !important;
 }
 
 .cell-cell {
   cursor: pointer;
   user-select: none;
-  min-width: 42px;
+  min-width: 44px;
   height: 52px;
   vertical-align: middle;
   text-align: center;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: bold;
   line-height: 1.15;
   white-space: pre-line;
@@ -249,7 +250,7 @@ th.col-sticky {
   background-color: var(--assistant-bg) !important;
   color: var(--assistant-text) !important;
   font-weight: bold;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
 }
 
 .cell-conflict {
@@ -320,8 +321,11 @@ th.col-sticky {
 .modal-overlay {
   display: none;
   position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
   z-index: 1000;
   justify-content: center;
   align-items: center;
@@ -335,7 +339,7 @@ th.col-sticky {
   max-width: 480px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
 .modal-header {
@@ -351,9 +355,6 @@ th.col-sticky {
 
 .modal-header h2 {
   font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .modal-close {
@@ -373,9 +374,6 @@ th.col-sticky {
 }
 
 .rule-section-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-weight: bold;
   color: #333;
   margin-bottom: 4px;
@@ -496,7 +494,10 @@ th.col-sticky {
 .print-modal-overlay {
   display: none;
   position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   background: #ffffff;
   z-index: 2000;
   overflow: auto;
@@ -562,7 +563,7 @@ th.col-sticky {
   border-radius: 20px;
   font-weight: bold;
   font-size: 0.9rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   z-index: 3000;
   opacity: 0;
   transition: opacity 0.3s;
@@ -581,32 +582,30 @@ th.col-sticky {
     <select id="yearSelect">
       <option value="115" selected>115</option>
       <option value="116">116</option>
-      <option value="117">117</option>
     </select> 年
     <select id="monthSelect">
-      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
       <option value="4">4</option><option value="5">5</option><option value="6">6</option>
       <option value="7">7</option><option value="8">8</option><option value="9">9</option>
-      <option value="10">10</option><option value="11">11</option><option value="12" selected>12</option>
+      <option value="10">10</option><option value="11">11</option><option value="12">12</option>
     </select> 月
   </div>
 
-  <!-- 設定2：五個指定操作按鈕，名稱完全相符，無小圖示，皆對應當月份 -->
   <div class="btn-group">
     <button class="btn btn-add" onclick="addNewStaff()">新增人員</button>
-    <button class="btn btn-save" onclick="saveCurrentMonth()">儲存</button>
-    <button class="btn btn-clear" onclick="clearCurrentMonth()">清除</button>
+    <button class="btn btn-save" onclick="saveCurrentMonthData()">儲存</button>
+    <button class="btn btn-clear" onclick="openClearConfirmModal()">清除</button>
     <button class="btn btn-rule" onclick="openRuleModal()">排班規則</button>
     <button class="btn btn-export" onclick="shareOrExport()">匯出/列印</button>
   </div>
 </div>
 
 <div class="notice-box">
-  <b>操作說明</b>：點擊人員姓名旁的<b>「可休」</b>按鈕，該員工可安心排休的空白格會顯示 <b>"O"</b>（再點一次按鈕或點其他人即可關閉）。點擊格子可依排班規則循環切換班別；「師」與「助手」將依休假條件自動對應顯示。
+  操作說明：點擊人員姓名旁的「可休」按鈕，可檢視該員可安心排休的空白格（顯示「O」）。點擊排班格可依各員班別循環切換；系統會依當月份規則自動連動「師」與「助手」並進行人力稽核。
 </div>
 
 <div style="margin-bottom: 8px; font-weight: bold; color: #6e3a1e;">
-  苗栗店 - 麥德加專業饅頭 <span id="displayYear">115</span> 年 <span id="displayMonth">12</span> 月 輪休排班表
+  苗栗店 - 麥德加專業饅頭 <span id="displayYear">115</span> 年 <span id="displayMonth">1</span> 月 輪休排班表
 </div>
 
 <div class="table-container" id="mainTableArea">
@@ -650,19 +649,19 @@ th.col-sticky {
 <!-- 離屏隱藏 PDF 轉繪區 -->
 <div id="pdfExportArea"></div>
 
-<!-- 排假規則與參數設定 Modal（對應當月份） -->
+<!-- 排班規則設定 Modal（對應當月份） -->
 <div class="modal-overlay" id="ruleModal">
   <div class="modal-content">
     <div class="modal-header">
-      <h2 id="ruleModalTitle">排假規則與參數設定</h2>
+      <h2 id="ruleModalTitle">排班規則設定</h2>
       <button class="modal-close" onclick="closeRuleModal()">✕</button>
     </div>
     <div class="modal-body">
       
-      <!-- 人員休假互斥 -->
+      <!-- 人員休假互斥（當月獨立） -->
       <div class="rule-section">
         <div class="rule-section-title">人員休假互斥規則（當月獨立）</div>
-        <div class="rule-section-desc">設定兩人不能同一天休假（鐘孝謙與謝嘉昌同日休假時，若當日阿文或阿華為「送貨」則自動解除限制）</div>
+        <div class="rule-section-desc">設定當月份兩人不能同一天休假（鐘孝謙與謝嘉昌於阿文或阿華排「送貨」當日自動解除互斥）</div>
         
         <div class="mutex-box">
           <select id="mutexA"></select>
@@ -674,10 +673,10 @@ th.col-sticky {
         <div id="mutexList"></div>
       </div>
 
-      <!-- 個別人員月休天數 -->
+      <!-- 個別人員月休天數（當月獨立） -->
       <div class="rule-section">
         <div class="rule-section-title">個別人員月休天數目標/上限（當月獨立）</div>
-        <div class="rule-section-desc">每人獨立對應最少與最多天數（開關開啟時檢查上限）</div>
+        <div class="rule-section-desc">每人獨立對應當月份最少與最多天數（可切換開/關）</div>
         <div id="staffTargetList"></div>
       </div>
 
@@ -688,15 +687,15 @@ th.col-sticky {
   </div>
 </div>
 
-<!-- 新增人員 Modal（對應當月份） -->
+<!-- 新增人員 Modal -->
 <div class="modal-overlay" id="addStaffModal">
   <div class="modal-content" style="max-width: 360px;">
     <div class="modal-header">
-      <h2 id="addStaffModalTitle">新增人員</h2>
+      <h2>新增人員</h2>
       <button class="modal-close" onclick="closeAddStaffModal()">✕</button>
     </div>
     <div class="modal-body">
-      <div style="margin-bottom: 10px; font-weight: bold; color: #333;">請輸入新人員姓名（僅加入當月份）：</div>
+      <div style="margin-bottom: 10px; font-weight: bold; color: #333;">請輸入新人員姓名：</div>
       <input type="text" id="newStaffNameInput" placeholder="例如：王小明" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;">
     </div>
     <div class="modal-footer" style="display: flex; gap: 8px;">
@@ -706,70 +705,74 @@ th.col-sticky {
   </div>
 </div>
 
+<!-- 清除當月排班確認 Modal（不使用 confirm()） -->
+<div class="modal-overlay" id="clearConfirmModal">
+  <div class="modal-content" style="max-width: 360px;">
+    <div class="modal-header">
+      <h2>確認清除當月排班</h2>
+      <button class="modal-close" onclick="closeClearConfirmModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="clearConfirmText" style="font-size: 0.95rem; line-height: 1.5; color: #333;">
+        確定要清除目前月份的所有排班紀錄嗎？
+      </div>
+    </div>
+    <div class="modal-footer" style="display: flex; gap: 8px;">
+      <button onclick="closeClearConfirmModal()" style="flex: 1; padding: 10px; border: 1px solid #ccc; background: white; border-radius: 8px; font-weight: bold; cursor: pointer;">取消</button>
+      <button onclick="confirmClearCurrentMonth()" style="flex: 1; padding: 10px; border: none; background: #dc2626; color: white; border-radius: 8px; font-weight: bold; cursor: pointer;">確認清除</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// 預設人員名單範本（每個月份可各自獨立調整）
-const DEFAULT_STAFF_TEMPLATE = [
-  { name: "全明正", type: "quan", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "吳駿毅", type: "wu", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "阿文", type: "awen", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "謝嘉昌", type: "normal", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "鐘孝謙", type: "zhong", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "阿勳", type: "normal", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "禹伯海", type: "yu", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "阿志", type: "normal", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "阿明", type: "aming", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "經理", type: "manager", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "曉芳", type: "hsiaofang", minRest: 0, maxRest: 0, enableLimits: false },
-  { name: "阿華", type: "ahua", minRest: 0, maxRest: 0, enableLimits: false }
+const STORAGE_KEY_DATA = "maidga_miaoli_schedule_data_v1";
+const STORAGE_KEY_RULES = "maidga_miaoli_month_rules_v1";
+const STORAGE_KEY_STAFF = "maidga_miaoli_staff_list_v1";
+
+// 預設人員名單（順序與名稱依規則設定）
+const defaultStaffNames = [
+  "全明正",
+  "吳駿毅",
+  "禹伯海",
+  "阿明",
+  "鐘孝謙",
+  "阿文",
+  "阿華",
+  "曉芳",
+  "經理",
+  "謝嘉昌",
+  "阿勳",
+  "阿志"
 ];
 
-// 預設互斥規則範本（包含規則2：鐘孝謙與謝嘉昌不能同日休假）
-const DEFAULT_MUTEX_TEMPLATE = [
-  { a: "鐘孝謙", b: "謝嘉昌" }
-];
+let staffList = [];
+// 每個月份獨立的排假規則：{ [monthKey]: { mutexRules: [...], staffTargets: { [staffName]: { minRest, maxRest, enableLimits } } } }
+let monthRulesMap = {};
+// 排班資料：{ [monthKey]: { [staffName]: { [day]: shiftValue } } }
+let scheduleData = {};
 
-const STORAGE_KEY_PREFIX = "MIATOLI_MANTOU_SCHEDULE_V1_";
-
-// 依月份儲存的資料結構：monthConfigs[monthKey] = { staffList, mutexRules, schedule }
-let monthConfigs = {};
 let cellElements = {};
 let btnElements = {};
 let activeHighlightedStaff = null;
 const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
 
-// 規則5：排休假表點選變更選項
-function getStaffShiftOptions(staff) {
-  switch (staff.name) {
-    case "全明正":
-      return ["", "休", "發"];
-    case "吳駿毅":
-      return ["", "休", "發"];
-    case "禹伯海":
-      return ["", "休", "05:00", "08:00"];
-    case "阿明":
-      return ["", "休", "03:00", "05:00", "10:00"];
-    case "鐘孝謙":
-      return ["", "休", "送貨", "外賣"];
-    case "阿文":
-      return ["", "休", "送貨"];
-    case "阿華":
-      return ["", "休", "送貨"];
-    case "曉芳":
-      return ["", "休", "02:30", "03:00"];
-    case "經理":
-      return ["", "支援"];
-    case "謝嘉昌":
-      return ["", "休"];
-    case "阿勳":
-      return ["", "休"];
-    case "阿志":
-      return ["", "休"];
-    default:
-      return ["", "休"];
-  }
-}
+// 規則5：各人員專屬點選循環選項
+const shiftCycleMap = {
+  "全明正": ["", "休", "發"],
+  "吳駿毅": ["", "休", "發"],
+  "禹伯海": ["", "休", "05:00", "08:00"],
+  "阿明": ["", "休", "03:00", "05:00", "10:00"],
+  "鐘孝謙": ["", "休", "送貨", "外賣"],
+  "阿文": ["", "休", "送貨"],
+  "阿華": ["", "休", "送貨"],
+  "曉芳": ["", "休", "02:30", "03:00"],
+  "經理": ["", "支援"],
+  "謝嘉昌": ["", "休"],
+  "阿勳": ["", "休"],
+  "阿志": ["", "休"]
+};
 
-// 底部提示訊息
+// 顯示底部提示訊息
 function showToast(msg) {
   const t = document.getElementById('toastMsg');
   t.innerText = msg;
@@ -777,21 +780,27 @@ function showToast(msg) {
   setTimeout(() => { t.style.opacity = '0'; }, 2200);
 }
 
+// 取得目前年份與月份鍵值（格式：民國年_月份，例如 115_1）
 function getMonthKey(rocYear = null, month = null) {
   const y = rocYear !== null ? rocYear : document.getElementById('yearSelect').value;
   const m = month !== null ? month : document.getElementById('monthSelect').value;
   return `${y}_${m}`;
 }
 
+// 取得指定月份天數
 function getDaysInMonth(rocYear, month) {
   const gregorianYear = parseInt(rocYear, 10) + 1911;
   return new Date(gregorianYear, parseInt(month, 10), 0).getDate();
 }
 
 function getDaysInCurrentMonth() {
-  return getDaysInMonth(document.getElementById('yearSelect').value, document.getElementById('monthSelect').value);
+  return getDaysInMonth(
+    document.getElementById('yearSelect').value,
+    document.getElementById('monthSelect').value
+  );
 }
 
+// 取得指定月份 1 號的星期（0=日..6=六）
 function getStartDayOfWeek(rocYear = null, month = null) {
   const y = rocYear !== null ? rocYear : document.getElementById('yearSelect').value;
   const m = month !== null ? month : document.getElementById('monthSelect').value;
@@ -799,186 +808,446 @@ function getStartDayOfWeek(rocYear = null, month = null) {
   return new Date(gregorianYear, parseInt(m, 10) - 1, 1).getDay();
 }
 
-// 確保指定月份擁有獨立設定與排班結構（優先從 localStorage 載入，否則建立獨立複本）
-function ensureMonthConfig(monthKey) {
-  if (monthConfigs[monthKey]) {
-    return monthConfigs[monthKey];
+// 建立預設的單月排假規則物件
+function createDefaultMonthRule() {
+  const staffTargets = {};
+  staffList.forEach(s => {
+    const defaultEnable = (s.name !== "經理");
+    const defaultMax = (s.name === "經理") ? 0 : 8;
+    staffTargets[s.name] = {
+      minRest: 0,
+      maxRest: defaultMax,
+      enableLimits: defaultEnable
+    };
+  });
+  return {
+    mutexRules: [
+      { a: "鐘孝謙", b: "謝嘉昌" }
+    ],
+    staffTargets
+  };
+}
+
+// 確保當月份規則存在（設定1：每個月份獨立對應當月份，不與其他月份共用）
+function ensureMonthRule(monthKey = null) {
+  const key = monthKey || getMonthKey();
+  if (!monthRulesMap[key]) {
+    monthRulesMap[key] = createDefaultMonthRule();
+  } else {
+    if (!Array.isArray(monthRulesMap[key].mutexRules)) {
+      monthRulesMap[key].mutexRules = [{ a: "鐘孝謙", b: "謝嘉昌" }];
+    }
+    if (!monthRulesMap[key].staffTargets) {
+      monthRulesMap[key].staffTargets = {};
+    }
+    staffList.forEach(s => {
+      if (!monthRulesMap[key].staffTargets[s.name]) {
+        monthRulesMap[key].staffTargets[s.name] = {
+          minRest: 0,
+          maxRest: s.name === "經理" ? 0 : 8,
+          enableLimits: s.name !== "經理"
+        };
+      }
+    });
+  }
+  return monthRulesMap[key];
+}
+
+// 從 localStorage 載入資料
+function loadFromStorage() {
+  try {
+    const savedStaff = localStorage.getItem(STORAGE_KEY_STAFF);
+    if (savedStaff) {
+      const parsed = JSON.parse(savedStaff);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        staffList = parsed;
+      }
+    }
+  } catch (e) {
+    console.error("Load staff error:", e);
+  }
+
+  if (staffList.length === 0) {
+    staffList = defaultStaffNames.map(name => ({ name }));
   }
 
   try {
-    const saved = localStorage.getItem(STORAGE_KEY_PREFIX + monthKey);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      monthConfigs[monthKey] = {
-        staffList: Array.isArray(parsed.staffList) ? parsed.staffList : DEFAULT_STAFF_TEMPLATE.map(s => ({ ...s })),
-        mutexRules: Array.isArray(parsed.mutexRules) ? parsed.mutexRules : DEFAULT_MUTEX_TEMPLATE.map(m => ({ ...m })),
-        schedule: parsed.schedule && typeof parsed.schedule === 'object' ? parsed.schedule : {}
-      };
-      return monthConfigs[monthKey];
+    const savedData = localStorage.getItem(STORAGE_KEY_DATA);
+    if (savedData) {
+      scheduleData = JSON.parse(savedData) || {};
     }
   } catch (e) {
-    console.warn("讀取本機儲存失敗:", e);
+    console.error("Load schedule error:", e);
+    scheduleData = {};
   }
 
-  monthConfigs[monthKey] = {
-    staffList: DEFAULT_STAFF_TEMPLATE.map(s => ({ ...s })),
-    mutexRules: DEFAULT_MUTEX_TEMPLATE.map(m => ({ ...m })),
-    schedule: {}
-  };
-  return monthConfigs[monthKey];
+  try {
+    const savedRules = localStorage.getItem(STORAGE_KEY_RULES);
+    if (savedRules) {
+      monthRulesMap = JSON.parse(savedRules) || {};
+    }
+  } catch (e) {
+    console.error("Load rules error:", e);
+    monthRulesMap = {};
+  }
 }
 
-function getCurrentMonthConfig() {
-  return ensureMonthConfig(getMonthKey());
+// 儲存目前月份排班資料與當月規則至 localStorage
+function saveCurrentMonthData() {
+  try {
+    const monthKey = getMonthKey();
+    ensureMonthRule(monthKey);
+    if (!scheduleData[monthKey]) {
+      scheduleData[monthKey] = {};
+    }
+    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(scheduleData));
+    localStorage.setItem(STORAGE_KEY_RULES, JSON.stringify(monthRulesMap));
+    localStorage.setItem(STORAGE_KEY_STAFF, JSON.stringify(staffList));
+    const y = document.getElementById('yearSelect').value;
+    const m = document.getElementById('monthSelect').value;
+    showToast(`已儲存民國 ${y} 年 ${m} 月排班與規則設定`);
+  } catch (err) {
+    console.error("Save error:", err);
+    showToast("儲存失敗，請檢查瀏覽器儲存空間");
+  }
 }
 
-// 取得相鄰月份的民國年與月份（支援跨月往後/往前查詢）
-function getAdjacentYearMonth(rocYear, month, deltaMonth) {
+// 開啟清除確認視窗
+function openClearConfirmModal() {
+  const y = document.getElementById('yearSelect').value;
+  const m = document.getElementById('monthSelect').value;
+  document.getElementById('clearConfirmText').innerText =
+    `確定要清除民國 ${y} 年 ${m} 月的所有排班紀錄嗎？（不會影響其他月份）`;
+  document.getElementById('clearConfirmModal').style.display = 'flex';
+}
+
+function closeClearConfirmModal() {
+  document.getElementById('clearConfirmModal').style.display = 'none';
+}
+
+// 確認清除當月份排班紀錄
+function confirmClearCurrentMonth() {
+  const monthKey = getMonthKey();
+  const y = document.getElementById('yearSelect').value;
+  const m = document.getElementById('monthSelect').value;
+  scheduleData[monthKey] = {};
+  staffList.forEach(s => {
+    scheduleData[monthKey][s.name] = {};
+  });
+  localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(scheduleData));
+  closeClearConfirmModal();
+  refreshTableStyles();
+  runAudit();
+  showToast(`已清除民國 ${y} 年 ${m} 月排班紀錄`);
+}
+
+// 取得相鄰月份日期的原始排班值（支援跨月判斷）
+function getNeighborRawValue(staffName, rocYear, month, day) {
   let y = parseInt(rocYear, 10);
-  let m = parseInt(month, 10) + deltaMonth;
-  while (m > 12) {
-    m -= 12;
-    y += 1;
-  }
-  while (m < 1) {
-    m += 12;
-    y -= 1;
-  }
-  return { year: y, month: m };
-}
+  let m = parseInt(month, 10);
+  let d = parseInt(day, 10);
 
-// 取得任意年月某日的原始排班值（支援跨月查詢）
-function getRawValueAtDate(rocYear, month, day, staffName) {
-  const daysInM = getDaysInMonth(rocYear, month);
-  if (day < 1) {
-    const prev = getAdjacentYearMonth(rocYear, month, -1);
-    const prevDays = getDaysInMonth(prev.year, prev.month);
-    const prevKey = getMonthKey(prev.year, prev.month);
-    const prevCfg = ensureMonthConfig(prevKey);
-    return (prevCfg.schedule[staffName] && prevCfg.schedule[staffName][prevDays + day]) || "";
+  const daysInThisMonth = getDaysInMonth(y, m);
+  if (d < 1) {
+    if (m === 1) {
+      y -= 1;
+      m = 12;
+    } else {
+      m -= 1;
+    }
+    d = getDaysInMonth(y, m);
+  } else if (d > daysInThisMonth) {
+    if (m === 12) {
+      y += 1;
+      m = 1;
+    } else {
+      m += 1;
+    }
+    d = 1;
   }
-  if (day > daysInM) {
-    const next = getAdjacentYearMonth(rocYear, month, 1);
-    const nextKey = getMonthKey(next.year, next.month);
-    const nextCfg = ensureMonthConfig(nextKey);
-    return (nextCfg.schedule[staffName] && nextCfg.schedule[staffName][day - daysInM]) || "";
-  }
-  const key = getMonthKey(rocYear, month);
-  const cfg = ensureMonthConfig(key);
-  return (cfg.schedule[staffName] && cfg.schedule[staffName][day]) || "";
+
+  const targetKey = getMonthKey(y, m);
+  return (scheduleData[targetKey] && scheduleData[targetKey][staffName])
+    ? (scheduleData[targetKey][staffName][d] || "")
+    : "";
 }
 
 // 規則3：自動連動「師」字
-// 當「全明正」或「吳駿毅」任一人在某日點選「休」時，
-// 自動判斷另一人在當天以及隔天（包含跨月份的隔月 1 號，支援往後/往前月份查詢）的排班格是否為空，若為空則自動顯示紫底「師」字。
-function getAutoShiValue(rocYear, month, day, staffName) {
-  if (staffName !== '全明正' && staffName !== '吳駿毅') return "";
-  const partnerName = (staffName === '全明正') ? '吳駿毅' : '全明正';
+// 當 全明正 或 吳駿毅 任一人在某日點選「休」時，系統會自動判斷另一人在當天以及隔天（包含跨月份的隔月 1 號）的排班格是否為空，若為空則自動顯示紫底的「師」字。
+function isShiAutoTriggered(targetStaffName, day) {
+  if (targetStaffName !== "全明正" && targetStaffName !== "吳駿毅") {
+    return false;
+  }
+  const partnerName = (targetStaffName === "全明正") ? "吳駿毅" : "全明正";
+  const y = parseInt(document.getElementById('yearSelect').value, 10);
+  const m = parseInt(document.getElementById('monthSelect').value, 10);
+  const monthKey = getMonthKey(y, m);
 
-  // 檢查當日另一人是否為空，且本人在當日點選「休」
-  const myToday = getRawValueAtDate(rocYear, month, day, staffName);
-  const partnerToday = getRawValueAtDate(rocYear, month, day, partnerName);
-  if (myToday === '休' && partnerToday === '') {
-    return '師';
+  const partnerTodayRaw = (scheduleData[monthKey] && scheduleData[monthKey][partnerName])
+    ? (scheduleData[monthKey][partnerName][day] || "")
+    : "";
+
+  // 若另一人當天已有排班（非空），則不會在當天顯示「師」
+  if (partnerTodayRaw !== "") {
+    return false;
   }
 
-  // 檢查前一天本人是否為「休」，且當天（隔天）另一人是否為空（含跨月隔月 1 號）
-  const myYesterday = getRawValueAtDate(rocYear, month, day - 1, staffName);
-  if (myYesterday === '休' && partnerToday === '') {
-    return '師';
-  }
+  // 檢查 1：另一人當天是否點選「休」
+  const partnerRestToday = (partnerTodayRaw === "休");
 
-  return "";
+  // 檢查 2：另一人前一天是否點選「休」（含跨月至上一月最後一天），使今天成為「隔天」
+  const partnerRestYesterday = (getNeighborRawValue(partnerName, y, m, day - 1) === "休");
+
+  return partnerRestToday || partnerRestYesterday;
 }
 
 // 規則4：自動對應顯示「助手」字
-// 阿文上半個月（1~15號，含15號）擔任助手，阿勳下半個月（16號~月底，含16號）擔任助手
-// - 若阿文在 1~15 號休假，且阿勳該日排班格為空，阿勳自動顯示「助手」
-// - 若阿勳在 16~月底休假，且阿文該日排班格為空，阿文自動顯示「助手」
-function getAutoAssistantValue(rocYear, month, day, staffName) {
-  const daysInM = getDaysInMonth(rocYear, month);
-  if (staffName === '阿勳' && day >= 1 && day <= 15) {
-    const awenVal = getRawValueAtDate(rocYear, month, day, '阿文');
-    const ahunVal = getRawValueAtDate(rocYear, month, day, '阿勳');
-    if (awenVal === '休' && ahunVal === '') {
-      return '助手';
-    }
+// 阿文上半個月(15號之前包括15號)擔任助手，阿勳則為下半個月(16號到月底包括16號)
+// 若阿文在當任助手期間(1~15號)休假，阿勳的休假表就會自動顯示「助手」（當阿勳該格為空時）
+// 若阿勳在當任助手期間(16號~月底)休假，阿文的休假表就會自動顯示「助手」（當阿文該格為空時）
+function isAssistantAutoTriggered(targetStaffName, day) {
+  const monthKey = getMonthKey();
+  const rawVal = (scheduleData[monthKey] && scheduleData[monthKey][targetStaffName])
+    ? (scheduleData[monthKey][targetStaffName][day] || "")
+    : "";
+
+  if (rawVal !== "") return false;
+
+  if (targetStaffName === "阿勳" && day >= 1 && day <= 15) {
+    const awenVal = (scheduleData[monthKey] && scheduleData[monthKey]["阿文"])
+      ? (scheduleData[monthKey]["阿文"][day] || "")
+      : "";
+    return awenVal === "休";
   }
-  if (staffName === '阿文' && day >= 16 && day <= daysInM) {
-    const ahunVal = getRawValueAtDate(rocYear, month, day, '阿勳');
-    const awenVal = getRawValueAtDate(rocYear, month, day, '阿文');
-    if (ahunVal === '休' && awenVal === '') {
-      return '助手';
-    }
+
+  if (targetStaffName === "阿文" && day >= 16) {
+    const ahunVal = (scheduleData[monthKey] && scheduleData[monthKey]["阿勳"])
+      ? (scheduleData[monthKey]["阿勳"][day] || "")
+      : "";
+    return ahunVal === "休";
   }
-  return "";
+
+  return false;
 }
 
-// 取得某日某員工的實際顯示值（含原始值與自動連動「師」、「助手」）
+// 取得某格實際顯示文字（含原始值、自動「師」、自動「助手」）
 function getEffectiveCellValue(staffName, day) {
-  const rocYear = parseInt(document.getElementById('yearSelect').value, 10);
-  const month = parseInt(document.getElementById('monthSelect').value, 10);
-  const rawVal = getRawValueAtDate(rocYear, month, day, staffName);
+  const monthKey = getMonthKey();
+  const rawVal = (scheduleData[monthKey] && scheduleData[monthKey][staffName])
+    ? (scheduleData[monthKey][staffName][day] || "")
+    : "";
 
-  if (rawVal !== '') {
+  if (rawVal !== "") {
     return rawVal;
   }
 
-  const shiVal = getAutoShiValue(rocYear, month, day, staffName);
-  if (shiVal) return shiVal;
+  if (isShiAutoTriggered(staffName, day)) {
+    return "師";
+  }
 
-  const assistantVal = getAutoAssistantValue(rocYear, month, day, staffName);
-  if (assistantVal) return assistantVal;
+  if (isAssistantAutoTriggered(staffName, day)) {
+    return "助手";
+  }
 
   return "";
 }
 
+// 規則1：當日上班人員計算
+// 全明正+吳駿毅+阿文+鐘孝謙+阿勳+阿志+阿華（未休假者計入）；
+// 經理排「支援」計入；
+// 阿明和曉芳「02:30」或「03:00」開頭才能計算在當日上班人員。
+function getDailyWorkCount(day) {
+  const monthKey = getMonthKey();
+  let workCount = 0;
+
+  const coreWorkStaff = ["全明正", "吳駿毅", "阿文", "鐘孝謙", "阿勳", "阿志", "阿華"];
+  coreWorkStaff.forEach(name => {
+    const val = (scheduleData[monthKey] && scheduleData[monthKey][name])
+      ? (scheduleData[monthKey][name][day] || "")
+      : "";
+    if (val !== "休") {
+      workCount++;
+    }
+  });
+
+  const managerVal = (scheduleData[monthKey] && scheduleData[monthKey]["經理"])
+    ? (scheduleData[monthKey]["經理"][day] || "")
+    : "";
+  if (managerVal === "支援") {
+    workCount++;
+  }
+
+  ["阿明", "曉芳"].forEach(name => {
+    const val = (scheduleData[monthKey] && scheduleData[monthKey][name])
+      ? (scheduleData[monthKey][name][day] || "")
+      : "";
+    if (typeof val === "string" && (val.startsWith("02:30") || val.startsWith("03:00"))) {
+      workCount++;
+    }
+  });
+
+  return workCount;
+}
+
+// 規則2：判斷鐘孝謙與謝嘉昌互斥是否因阿文或阿華點選「送貨」而解除
+function isDeliveryExemptForZhongAndXie(day) {
+  const monthKey = getMonthKey();
+  const awenVal = (scheduleData[monthKey] && scheduleData[monthKey]["阿文"])
+    ? (scheduleData[monthKey]["阿文"][day] || "")
+    : "";
+  const ahuaVal = (scheduleData[monthKey] && scheduleData[monthKey]["阿華"])
+    ? (scheduleData[monthKey]["阿華"][day] || "")
+    : "";
+  return awenVal === "送貨" || ahuaVal === "送貨";
+}
+
+function isMutexRuleExempted(ruleA, ruleB, day) {
+  const isZhongXiePair =
+    (ruleA === "鐘孝謙" && ruleB === "謝嘉昌") ||
+    (ruleA === "謝嘉昌" && ruleB === "鐘孝謙");
+  if (isZhongXiePair && isDeliveryExemptForZhongAndXie(day)) {
+    return true;
+  }
+  return false;
+}
+
+function hasMutexConflict(staffName, day) {
+  const monthKey = getMonthKey();
+  const val = (scheduleData[monthKey] && scheduleData[monthKey][staffName])
+    ? (scheduleData[monthKey][staffName][day] || "")
+    : "";
+  if (val !== "休") return false;
+
+  const rules = ensureMonthRule(monthKey).mutexRules;
+  for (let rule of rules) {
+    if (isMutexRuleExempted(rule.a, rule.b, day)) {
+      continue;
+    }
+    if (rule.a === staffName) {
+      const otherVal = (scheduleData[monthKey] && scheduleData[monthKey][rule.b])
+        ? (scheduleData[monthKey][rule.b][day] || "")
+        : "";
+      if (otherVal === "休") return true;
+    } else if (rule.b === staffName) {
+      const otherVal = (scheduleData[monthKey] && scheduleData[monthKey][rule.a])
+        ? (scheduleData[monthKey][rule.a][day] || "")
+        : "";
+      if (otherVal === "休") return true;
+    }
+  }
+  return false;
+}
+
+// 取得某員當月已排休/支援天數
 function getStaffCurrentRestDays(staffName) {
-  const cfg = getCurrentMonthConfig();
+  const monthKey = getMonthKey();
   const daysInMonth = getDaysInCurrentMonth();
   let count = 0;
   for (let d = 1; d <= daysInMonth; d++) {
-    const val = (cfg.schedule[staffName] && cfg.schedule[staffName][d]) || "";
-    if (val === '休' || val === '支援') {
-      count++;
+    const val = (scheduleData[monthKey] && scheduleData[monthKey][staffName])
+      ? (scheduleData[monthKey][staffName][d] || "")
+      : "";
+    if (staffName === "經理") {
+      if (val === "支援") count++;
+    } else {
+      if (val === "休") count++;
     }
   }
   return count;
 }
 
-window.onload = function() {
-  updateTitle();
-  initTable();
-  renderRulesModal();
-  runAudit();
+// 判斷某員在某日空白格是否可安心排休（供「可休」按鈕顯示 O）
+function canStaffTakeRestSafely(staffName, day) {
+  const monthKey = getMonthKey();
+  const monthRule = ensureMonthRule(monthKey);
+  const target = monthRule.staffTargets[staffName];
 
-  document.getElementById('yearSelect').addEventListener('change', () => {
-    updateTitle();
-    initTable();
-    renderRulesModal();
-    runAudit();
-  });
-  document.getElementById('monthSelect').addEventListener('change', () => {
-    updateTitle();
-    initTable();
-    renderRulesModal();
-    runAudit();
-  });
-  document.getElementById('newStaffNameInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') confirmAddNewStaff();
-  });
-};
+  if (target && target.enableLimits) {
+    const currentRest = getStaffCurrentRestDays(staffName);
+    if (target.maxRest === 0 || currentRest >= target.maxRest) {
+      return false;
+    }
+  }
 
-function updateTitle() {
-  const y = document.getElementById('yearSelect').value;
-  const m = document.getElementById('monthSelect').value;
-  document.getElementById('displayYear').innerText = y;
-  document.getElementById('displayMonth').innerText = m;
-  document.getElementById('ruleModalTitle').innerText = `排假規則與參數設定（民國 ${y} 年 ${m} 月）`;
-  document.getElementById('addStaffModalTitle').innerText = `新增人員（民國 ${y} 年 ${m} 月）`;
+  for (let rule of monthRule.mutexRules) {
+    if (isMutexRuleExempted(rule.a, rule.b, day)) {
+      continue;
+    }
+    if (rule.a === staffName) {
+      const otherVal = (scheduleData[monthKey] && scheduleData[monthKey][rule.b])
+        ? (scheduleData[monthKey][rule.b][day] || "")
+        : "";
+      if (otherVal === "休") return false;
+    } else if (rule.b === staffName) {
+      const otherVal = (scheduleData[monthKey] && scheduleData[monthKey][rule.a])
+        ? (scheduleData[monthKey][rule.a][day] || "")
+        : "";
+      if (otherVal === "休") return false;
+    }
+  }
+
+  return true;
 }
 
-// 初始化當月份排班表格
+// 更新單一儲存格樣式與文字
+function updateCellDisplay(td, val, staffName, day) {
+  td.classList.remove(
+    'cell-rest',
+    'cell-support',
+    'cell-fa',
+    'cell-shi',
+    'cell-assistant',
+    'cell-conflict'
+  );
+  td.style.color = "";
+  td.style.fontWeight = "bold";
+  td.style.fontSize = "";
+
+  const monthKey = getMonthKey();
+  const rawVal = (scheduleData[monthKey] && scheduleData[monthKey][staffName])
+    ? (scheduleData[monthKey][staffName][day] || "")
+    : "";
+
+  const isMutex = hasMutexConflict(staffName, day);
+
+  if (isMutex) {
+    td.classList.add('cell-conflict');
+    td.innerText = val || "";
+  } else if (val === "休") {
+    td.classList.add('cell-rest');
+    td.innerText = val;
+  } else if (val === "支援") {
+    td.classList.add('cell-support');
+    td.innerText = val;
+  } else if (val === "發") {
+    td.classList.add('cell-fa');
+    td.innerText = val;
+  } else if (val === "師" && rawVal === "") {
+    td.classList.add('cell-shi');
+    td.innerText = "師";
+  } else if (val === "助手" && rawVal === "") {
+    td.classList.add('cell-assistant');
+    td.innerText = "助手";
+  } else if (activeHighlightedStaff === staffName && rawVal === "" && val === "") {
+    if (canStaffTakeRestSafely(staffName, day)) {
+      td.innerText = "O";
+      td.style.color = "#16a34a";
+      td.style.fontSize = "0.9rem";
+    } else {
+      td.innerText = "";
+    }
+  } else {
+    td.innerText = val || "";
+  }
+}
+
+// 更新標題年/月
+function updateTitle() {
+  document.getElementById('displayYear').innerText = document.getElementById('yearSelect').value;
+  document.getElementById('displayMonth').innerText = document.getElementById('monthSelect').value;
+}
+
+// 初始化排班表格
 function initTable() {
   const headerRowName = document.getElementById('headerRowName');
   const headerRowDay = document.getElementById('headerRowDay');
@@ -991,14 +1260,19 @@ function initTable() {
   btnElements = {};
   activeHighlightedStaff = null;
 
-  const daysInMonth = getDaysInCurrentMonth();
-  const startDayOfWeek = getStartDayOfWeek();
-  const cfg = getCurrentMonthConfig();
+  const rocYear = document.getElementById('yearSelect').value;
+  const month = document.getElementById('monthSelect').value;
+  const daysInMonth = getDaysInMonth(rocYear, month);
+  const startDayOfWeek = getStartDayOfWeek(rocYear, month);
+  const monthKey = getMonthKey(rocYear, month);
+
+  if (!scheduleData[monthKey]) scheduleData[monthKey] = {};
+  ensureMonthRule(monthKey);
 
   for (let d = 1; d <= daysInMonth; d++) {
     const dayOfWeek = weekDays[(startDayOfWeek + d - 1) % 7];
     const isWeekend = (dayOfWeek === "六" || dayOfWeek === "日");
-    
+
     const thDay = document.createElement('th');
     thDay.innerText = d;
     if (isWeekend) thDay.classList.add('weekend');
@@ -1020,18 +1294,17 @@ function initTable() {
   thRestDay.style.width = '85px';
   headerRowDay.appendChild(thRestDay);
 
-  cfg.staffList.forEach(staff => {
-    if (!cfg.schedule[staff.name]) cfg.schedule[staff.name] = {};
+  staffList.forEach(staff => {
+    if (!scheduleData[monthKey][staff.name]) scheduleData[monthKey][staff.name] = {};
     if (!cellElements[staff.name]) cellElements[staff.name] = {};
 
     const tr = document.createElement('tr');
     const tdName = document.createElement('td');
     tdName.className = 'col-sticky';
-    
+
     const btnQuery = document.createElement('button');
     btnQuery.className = 'btn-query-rest';
     btnQuery.innerText = '可休';
-
     btnElements[staff.name] = btnQuery;
 
     const nameDiv = document.createElement('div');
@@ -1056,33 +1329,38 @@ function initTable() {
       td.className = 'cell-cell';
       cellElements[staff.name][d] = td;
 
-      const currentVal = getEffectiveCellValue(staff.name, d);
-      updateCellDisplay(td, currentVal, staff.name, d);
+      const effectiveVal = getEffectiveCellValue(staff.name, d);
+      updateCellDisplay(td, effectiveVal, staff.name, d);
 
       td.onclick = () => {
-        const currentCfg = getCurrentMonthConfig();
-        const val = (currentCfg.schedule[staff.name] && currentCfg.schedule[staff.name][d]) || "";
-        const shiftsOptions = getStaffShiftOptions(staff);
+        const currentMonthKey = getMonthKey();
+        if (!scheduleData[currentMonthKey]) scheduleData[currentMonthKey] = {};
+        if (!scheduleData[currentMonthKey][staff.name]) scheduleData[currentMonthKey][staff.name] = {};
 
-        let idx = shiftsOptions.indexOf(val);
-        const newVal = shiftsOptions[(idx + 1) % shiftsOptions.length];
+        const prevRaw = scheduleData[currentMonthKey][staff.name][d] || "";
+        const cycle = shiftCycleMap[staff.name] || ["", "休"];
+        const idx = cycle.indexOf(prevRaw);
+        const nextVal = cycle[(idx + 1) % cycle.length];
 
-        if (staff.enableLimits && (newVal === '休' || newVal === '支援')) {
+        // 若啟用當月休假上限限制，且切換為「休」或「支援」時檢查上限
+        const monthRule = ensureMonthRule(currentMonthKey);
+        const target = monthRule.staffTargets[staff.name];
+        const isRestShift = (nextVal === "休") || (staff.name === "經理" && nextVal === "支援");
+        const wasRestShift = (prevRaw === "休") || (staff.name === "經理" && prevRaw === "支援");
+
+        if (target && target.enableLimits && isRestShift && !wasRestShift) {
           const currentRest = getStaffCurrentRestDays(staff.name);
-          const isAlreadyResting = (val === '休' || val === '支援');
-          
-          if (staff.maxRest === 0) {
-            showToast(`${staff.name} 當月最多休假 0 天，無法點選排休`);
+          if (target.maxRest === 0) {
+            showToast(`${staff.name} 當月最多休假 0 天，無法排休`);
             return;
           }
-          if (!isAlreadyResting && currentRest >= staff.maxRest) {
-            showToast(`${staff.name} 當月已達最多休假上限 (${staff.maxRest} 天)`);
+          if (currentRest >= target.maxRest) {
+            showToast(`${staff.name} 已達當月最多休假上限 (${target.maxRest} 天)`);
             return;
           }
         }
 
-        if (!currentCfg.schedule[staff.name]) currentCfg.schedule[staff.name] = {};
-        currentCfg.schedule[staff.name][d] = newVal;
+        scheduleData[currentMonthKey][staff.name][d] = nextVal;
         refreshTableStyles();
         runAudit();
       };
@@ -1103,6 +1381,7 @@ function initTable() {
   updateSummary();
 }
 
+// 初始化底部統計列
 function initSummary() {
   const tableFoot = document.getElementById('tableFoot');
   tableFoot.innerHTML = '';
@@ -1123,10 +1402,10 @@ function initSummary() {
     td.innerText = '0人';
     trRest.appendChild(td);
   }
-  
+
   const tdRestTotal = document.createElement('td');
   tdRestTotal.id = 'summary_total_rest';
-  tdRestTotal.innerText = ''; 
+  tdRestTotal.innerText = '';
   tdRestTotal.className = 'cell-summary-col';
   trRest.appendChild(tdRestTotal);
   tableFoot.appendChild(trRest);
@@ -1153,53 +1432,21 @@ function initSummary() {
   tableFoot.appendChild(trWork);
 }
 
-// 規則1：當日上班人員計算
-// 全明正+吳駿毅+阿文+鐘孝謙+阿勳+阿志+阿華（未被標記為「休」者）
-// 經理為「支援」算入當日上班人員
-// 阿明與曉芳為「02:30」或「03:00」才能算入當日上班人員
-function getDailyWorkCount(day) {
-  const cfg = getCurrentMonthConfig();
-  let workCount = 0;
-
-  const baseWorkStaff = ['全明正', '吳駿毅', '阿文', '鐘孝謙', '阿勳', '阿志', '阿華'];
-  baseWorkStaff.forEach(name => {
-    const hasStaff = cfg.staffList.some(s => s.name === name);
-    if (!hasStaff) return;
-    const val = (cfg.schedule[name] && cfg.schedule[name][day]) || "";
-    if (val !== '休') {
-      workCount++;
-    }
-  });
-
-  // 經理「支援」算入
-  const managerVal = (cfg.schedule['經理'] && cfg.schedule['經理'][day]) || "";
-  if (managerVal === '支援') {
-    workCount++;
-  }
-
-  // 阿明與曉芳「02:30」或「03:00」算入
-  ['阿明', '曉芳'].forEach(name => {
-    const val = (cfg.schedule[name] && cfg.schedule[name][day]) || "";
-    if (val === '02:30' || val === '03:00') {
-      workCount++;
-    }
-  });
-
-  return workCount;
-}
-
+// 更新右側休假天數與底部當日休假/上班人數統計
 function updateSummary() {
   const daysInMonth = getDaysInCurrentMonth();
-  const cfg = getCurrentMonthConfig();
+  const monthKey = getMonthKey();
 
-  cfg.staffList.forEach(staff => {
+  staffList.forEach(staff => {
     let restDays = 0;
     for (let d = 1; d <= daysInMonth; d++) {
-      const val = (cfg.schedule[staff.name] && cfg.schedule[staff.name][d]) || "";
-      if (staff.type === 'manager' || staff.name === '經理') {
-        if (val === '支援') restDays++;
+      const val = (scheduleData[monthKey] && scheduleData[monthKey][staff.name])
+        ? (scheduleData[monthKey][staff.name][d] || "")
+        : "";
+      if (staff.name === "經理") {
+        if (val === "支援") restDays++;
       } else {
-        if (val === '休') restDays++;
+        if (val === "休") restDays++;
       }
     }
     const restCountEl = document.getElementById(`rest_count_${staff.name}`);
@@ -1210,9 +1457,11 @@ function updateSummary() {
 
   for (let d = 1; d <= daysInMonth; d++) {
     let restCount = 0;
-    cfg.staffList.forEach(staff => {
-      const val = (cfg.schedule[staff.name] && cfg.schedule[staff.name][d]) || "";
-      if (val === '休') {
+    staffList.forEach(staff => {
+      const val = (scheduleData[monthKey] && scheduleData[monthKey][staff.name])
+        ? (scheduleData[monthKey][staff.name][d] || "")
+        : "";
+      if (val === "休" && staff.name !== "曉芳" && staff.name !== "阿明") {
         restCount++;
       }
     });
@@ -1226,108 +1475,11 @@ function updateSummary() {
   }
 }
 
-// 規則2：同時休假衝突解除
-// 鐘孝謙與謝嘉昌不能同日休假；當日「阿文」或「阿華」為「送貨」時，解除鐘孝謙與謝嘉昌同時休假的限制
-function isMutexExempted(ruleA, ruleB, day) {
-  const isZhongXie = (ruleA === '鐘孝謙' && ruleB === '謝嘉昌') || (ruleB === '鐘孝謙' && ruleA === '謝嘉昌');
-  if (!isZhongXie) return false;
-
-  const cfg = getCurrentMonthConfig();
-  const awenVal = (cfg.schedule['阿文'] && cfg.schedule['阿文'][day]) || "";
-  const ahuaVal = (cfg.schedule['阿華'] && cfg.schedule['阿華'][day]) || "";
-
-  return awenVal === '送貨' || ahuaVal === '送貨';
-}
-
-function hasMutexConflict(staffName, day) {
-  const cfg = getCurrentMonthConfig();
-  const val = (cfg.schedule[staffName] && cfg.schedule[staffName][day]) || "";
-  if (val !== '休') return false;
-
-  for (let rule of cfg.mutexRules) {
-    if (isMutexExempted(rule.a, rule.b, day)) {
-      continue;
-    }
-    if (rule.a === staffName) {
-      const otherVal = (cfg.schedule[rule.b] && cfg.schedule[rule.b][day]) || "";
-      if (otherVal === '休') return true;
-    } else if (rule.b === staffName) {
-      const otherVal = (cfg.schedule[rule.a] && cfg.schedule[rule.a][day]) || "";
-      if (otherVal === '休') return true;
-    }
-  }
-  return false;
-}
-
-function canStaffTakeRestSafely(staffName, day) {
-  const cfg = getCurrentMonthConfig();
-  const staff = cfg.staffList.find(s => s.name === staffName);
-  if (staff && staff.enableLimits) {
-    const currentRest = getStaffCurrentRestDays(staffName);
-    if (staff.maxRest === 0 || currentRest >= staff.maxRest) {
-      return false;
-    }
-  }
-
-  for (let rule of cfg.mutexRules) {
-    if (isMutexExempted(rule.a, rule.b, day)) {
-      continue;
-    }
-    if (rule.a === staffName) {
-      const otherVal = (cfg.schedule[rule.b] && cfg.schedule[rule.b][day]) || "";
-      if (otherVal === '休') return false;
-    } else if (rule.b === staffName) {
-      const otherVal = (cfg.schedule[rule.a] && cfg.schedule[rule.a][day]) || "";
-      if (otherVal === '休') return false;
-    }
-  }
-  return true;
-}
-
-function updateCellDisplay(td, val, staffName, day) {
-  td.classList.remove('cell-rest', 'cell-support', 'cell-fa', 'cell-shi', 'cell-assistant', 'cell-conflict');
-  td.style.color = "";
-  td.style.fontWeight = "bold";
-  td.style.fontSize = "";
-
-  const isMutex = hasMutexConflict(staffName, day);
-
-  if (isMutex) {
-    td.classList.add('cell-conflict');
-    td.innerText = val ? val : '';
-  } else if (val === '休') {
-    td.classList.add('cell-rest');
-    td.innerText = val;
-  } else if (val === '支援') {
-    td.classList.add('cell-support');
-    td.innerText = val;
-  } else if (val === '發') {
-    td.classList.add('cell-fa');
-    td.innerText = val;
-  } else if (val === '師') {
-    td.classList.add('cell-shi');
-    td.innerText = val;
-  } else if (val === '助手') {
-    td.classList.add('cell-assistant');
-    td.innerText = val;
-  } else if (activeHighlightedStaff === staffName && (val === '' || val === undefined)) {
-    if (canStaffTakeRestSafely(staffName, day)) {
-      td.innerText = "O";
-      td.style.color = "#16a34a";
-      td.style.fontSize = "0.9rem";
-    } else {
-      td.innerText = '';
-    }
-  } else {
-    td.innerText = val ? val : '';
-  }
-}
-
+// 刷新全表樣式與統計
 function refreshTableStyles() {
   const daysInMonth = getDaysInCurrentMonth();
-  const cfg = getCurrentMonthConfig();
 
-  cfg.staffList.forEach(staff => {
+  staffList.forEach(staff => {
     const btn = btnElements[staff.name];
     if (btn) {
       if (activeHighlightedStaff === staff.name) {
@@ -1347,97 +1499,65 @@ function refreshTableStyles() {
       }
     }
   });
+
   updateSummary();
 }
 
+// 執行當月人力與規則稽核
 function runAudit() {
   const auditList = document.getElementById('auditList');
   let logs = [];
   const daysInMonth = getDaysInCurrentMonth();
-  const cfg = getCurrentMonthConfig();
+  const monthKey = getMonthKey();
   const currentMonthStr = document.getElementById('monthSelect').value;
+  const monthRule = ensureMonthRule(monthKey);
 
   for (let d = 1; d <= daysInMonth; d++) {
-    cfg.mutexRules.forEach(rule => {
-      if (isMutexExempted(rule.a, rule.b, d)) {
+    const dailyWorkCount = getDailyWorkCount(d);
+    if (dailyWorkCount < 5) {
+      logs.push(`<span class="audit-item-error">${currentMonthStr}月 ${d} 日當日上班人數僅 ${dailyWorkCount} 人（不足 5 人）</span>`);
+    }
+
+    monthRule.mutexRules.forEach(rule => {
+      if (isMutexRuleExempted(rule.a, rule.b, d)) {
         return;
       }
-      const valA = (cfg.schedule[rule.a] && cfg.schedule[rule.a][d]) || "";
-      const valB = (cfg.schedule[rule.b] && cfg.schedule[rule.b][d]) || "";
+      const valA = (scheduleData[monthKey] && scheduleData[monthKey][rule.a])
+        ? (scheduleData[monthKey][rule.a][d] || "")
+        : "";
+      const valB = (scheduleData[monthKey] && scheduleData[monthKey][rule.b])
+        ? (scheduleData[monthKey][rule.b][d] || "")
+        : "";
       if (valA === "休" && valB === "休") {
-        logs.push(`<span class="audit-item-error">${currentMonthStr}月 ${d} 日 衝突：${rule.a} 與 ${rule.b} 同日休假</span>`);
+        logs.push(`<span class="audit-item-error">${currentMonthStr}月 ${d} 日衝突：${rule.a} 與 ${rule.b} 同日休假</span>`);
       }
     });
   }
 
-  cfg.staffList.forEach(staff => {
-    if (!staff.enableLimits) return;
-    
-    let restDays = 0;
-    for (let d = 1; d <= daysInMonth; d++) {
-      const val = (cfg.schedule[staff.name] && cfg.schedule[staff.name][d]) || "";
-      if (staff.type === 'manager' || staff.name === '經理') {
-        if (val === '支援') restDays++;
-      } else {
-        if (val === '休') restDays++;
-      }
-    }
-    if (staff.minRest > 0 && restDays < staff.minRest) {
-      logs.push(`<span class="audit-item-error">${staff.name} 當月排休 ${restDays} 天，未達最少天數 (${staff.minRest} 天)</span>`);
-    } else if (staff.maxRest >= 0 && restDays > staff.maxRest) {
-      logs.push(`<span class="audit-item-error">${staff.name} 當月排休 ${restDays} 天，超過最多天數 (${staff.maxRest} 天)</span>`);
+  staffList.forEach(staff => {
+    const target = monthRule.staffTargets[staff.name];
+    if (!target || !target.enableLimits) return;
+
+    const restDays = getStaffCurrentRestDays(staff.name);
+    if (target.minRest > 0 && restDays < target.minRest) {
+      logs.push(`<span class="audit-item-error">${staff.name} 當月排休 ${restDays} 天，未達最少天數 (${target.minRest} 天)</span>`);
+    } else if (restDays > target.maxRest) {
+      logs.push(`<span class="audit-item-error">${staff.name} 當月排休 ${restDays} 天，超過最多天數 (${target.maxRest} 天)</span>`);
     }
   });
 
   if (logs.length === 0) {
-    auditList.innerHTML = '<span class="audit-item-ok">目前稽核無異常。</span>';
+    auditList.innerHTML = '<span class="audit-item-ok">所有排假規則與當日上班人力稽核均符合標準。</span>';
   } else {
     auditList.innerHTML = logs.join('<br>');
   }
 }
 
-// 設定2：儲存當月份排班與規則（不影響其他月份）
-function saveCurrentMonth() {
-  const monthKey = getMonthKey();
-  const cfg = getCurrentMonthConfig();
-  try {
-    localStorage.setItem(STORAGE_KEY_PREFIX + monthKey, JSON.stringify({
-      staffList: cfg.staffList,
-      mutexRules: cfg.mutexRules,
-      schedule: cfg.schedule
-    }));
-    const y = document.getElementById('yearSelect').value;
-    const m = document.getElementById('monthSelect').value;
-    showToast(`已儲存民國 ${y} 年 ${m} 月排班與規則`);
-  } catch (e) {
-    console.error("儲存失敗:", e);
-    showToast("儲存失敗，請檢查瀏覽器儲存空間");
-  }
-}
-
-// 設定2：清除當月份排班資料（不影響其他月份）
-function clearCurrentMonth() {
-  const monthKey = getMonthKey();
-  const cfg = getCurrentMonthConfig();
-  cfg.schedule = {};
-  cfg.staffList.forEach(s => {
-    cfg.schedule[s.name] = {};
-  });
-  try {
-    localStorage.removeItem(STORAGE_KEY_PREFIX + monthKey);
-  } catch (e) {
-    console.warn("清除儲存紀錄失敗:", e);
-  }
-  initTable();
-  runAudit();
+// 開啟當月排班規則 Modal
+function openRuleModal() {
   const y = document.getElementById('yearSelect').value;
   const m = document.getElementById('monthSelect').value;
-  showToast(`已清除民國 ${y} 年 ${m} 月排班資料`);
-}
-
-// 設定1：排班規則設定（對應當月份）
-function openRuleModal() {
-  updateTitle();
+  document.getElementById('ruleModalTitle').innerText = `排班規則設定（民國 ${y} 年 ${m} 月獨立）`;
   renderRulesModal();
   document.getElementById('ruleModal').style.display = 'flex';
 }
@@ -1455,29 +1575,37 @@ function generateDayOptions(selectedVal) {
 }
 
 function toggleStaffLimit(idx) {
-  const cfg = getCurrentMonthConfig();
-  cfg.staffList[idx].enableLimits = !cfg.staffList[idx].enableLimits;
+  const monthKey = getMonthKey();
+  const monthRule = ensureMonthRule(monthKey);
+  const staffName = staffList[idx].name;
+  const current = monthRule.staffTargets[staffName];
+  current.enableLimits = !current.enableLimits;
   renderRulesModal();
 }
 
 function renderRulesModal() {
-  const cfg = getCurrentMonthConfig();
+  const monthKey = getMonthKey();
+  const monthRule = ensureMonthRule(monthKey);
+
   const mutexA = document.getElementById('mutexA');
   const mutexB = document.getElementById('mutexB');
   mutexA.innerHTML = '';
   mutexB.innerHTML = '';
 
-  cfg.staffList.forEach(s => {
+  staffList.forEach(s => {
     mutexA.innerHTML += `<option value="${s.name}">${s.name}</option>`;
     mutexB.innerHTML += `<option value="${s.name}">${s.name}</option>`;
   });
 
   const mutexList = document.getElementById('mutexList');
   mutexList.innerHTML = '';
-  cfg.mutexRules.forEach((m, idx) => {
+  monthRule.mutexRules.forEach((m, idx) => {
+    const extraNote = ((m.a === "鐘孝謙" && m.b === "謝嘉昌") || (m.a === "謝嘉昌" && m.b === "鐘孝謙"))
+      ? "（阿文/阿華送貨當日解除）"
+      : "";
     mutexList.innerHTML += `
       <div class="mutex-item">
-        <span>${m.a} 與 ${m.b} (不能同日休假)</span>
+        <span>${m.a} ↔ ${m.b}（不能同日休假）${extraNote}</span>
         <span class="delete-btn" onclick="removeMutex(${idx})">移除</span>
       </div>
     `;
@@ -1485,8 +1613,9 @@ function renderRulesModal() {
 
   const staffTargetList = document.getElementById('staffTargetList');
   staffTargetList.innerHTML = '';
-  cfg.staffList.forEach((s, idx) => {
-    const isEnabled = s.enableLimits;
+  staffList.forEach((s, idx) => {
+    const target = monthRule.staffTargets[s.name] || { minRest: 0, maxRest: 8, enableLimits: true };
+    const isEnabled = target.enableLimits;
     const btnClass = isEnabled ? 'btn-toggle-on' : 'btn-toggle-off';
     const btnText = isEnabled ? '開' : '關';
 
@@ -1497,8 +1626,8 @@ function renderRulesModal() {
           <button class="btn-toggle-limit ${btnClass}" onclick="toggleStaffLimit(${idx})">${btnText}</button>
         </div>
         <div class="staff-target-inputs">
-          最少 <select id="min_${idx}" ${!isEnabled ? 'disabled' : ''}>${generateDayOptions(s.minRest)}</select> 天，
-          最多 <select id="max_${idx}" ${!isEnabled ? 'disabled' : ''}>${generateDayOptions(s.maxRest)}</select> 天
+          最少 <select id="min_${idx}" ${!isEnabled ? 'disabled' : ''}>${generateDayOptions(target.minRest)}</select> 天，
+          最多 <select id="max_${idx}" ${!isEnabled ? 'disabled' : ''}>${generateDayOptions(target.maxRest)}</select> 天
         </div>
       </div>
     `;
@@ -1506,22 +1635,31 @@ function renderRulesModal() {
 }
 
 function addMutex() {
-  const cfg = getCurrentMonthConfig();
   const a = document.getElementById('mutexA').value;
   const b = document.getElementById('mutexB').value;
   if (a === b) {
-    showToast("請選擇不同的兩人");
+    showToast("請選擇不同的兩人！");
     return;
   }
-  cfg.mutexRules.push({ a, b });
+  const monthKey = getMonthKey();
+  const monthRule = ensureMonthRule(monthKey);
+  const exists = monthRule.mutexRules.some(
+    r => (r.a === a && r.b === b) || (r.a === b && r.b === a)
+  );
+  if (exists) {
+    showToast("此互斥規則已存在於當月份！");
+    return;
+  }
+  monthRule.mutexRules.push({ a, b });
   renderRulesModal();
   refreshTableStyles();
   runAudit();
 }
 
 function removeMutex(idx) {
-  const cfg = getCurrentMonthConfig();
-  cfg.mutexRules.splice(idx, 1);
+  const monthKey = getMonthKey();
+  const monthRule = ensureMonthRule(monthKey);
+  monthRule.mutexRules.splice(idx, 1);
   renderRulesModal();
   refreshTableStyles();
   runAudit();
@@ -1529,38 +1667,41 @@ function removeMutex(idx) {
 
 function saveRules() {
   try {
-    const cfg = getCurrentMonthConfig();
-    cfg.staffList.forEach((s, idx) => {
+    const monthKey = getMonthKey();
+    const monthRule = ensureMonthRule(monthKey);
+
+    staffList.forEach((s, idx) => {
       const minEl = document.getElementById(`min_${idx}`);
       const maxEl = document.getElementById(`max_${idx}`);
-      
-      let minVal = minEl ? parseInt(minEl.value, 10) : s.minRest;
-      let maxVal = maxEl ? parseInt(maxEl.value, 10) : s.maxRest;
+      const prevTarget = monthRule.staffTargets[s.name] || { minRest: 0, maxRest: 8, enableLimits: true };
+
+      let minVal = minEl ? parseInt(minEl.value, 10) : prevTarget.minRest;
+      let maxVal = maxEl ? parseInt(maxEl.value, 10) : prevTarget.maxRest;
 
       if (isNaN(minVal)) minVal = 0;
       if (isNaN(maxVal)) maxVal = 0;
-
       if (minVal > maxVal) minVal = maxVal;
 
-      s.minRest = minVal;
-      s.maxRest = maxVal;
+      monthRule.staffTargets[s.name] = {
+        minRest: minVal,
+        maxRest: maxVal,
+        enableLimits: prevTarget.enableLimits
+      };
     });
 
+    localStorage.setItem(STORAGE_KEY_RULES, JSON.stringify(monthRulesMap));
     closeRuleModal();
     refreshTableStyles();
     runAudit();
-    const y = document.getElementById('yearSelect').value;
-    const m = document.getElementById('monthSelect').value;
-    showToast(`已儲存並套用民國 ${y} 年 ${m} 月排假規則`);
+    showToast("當月份排班規則已儲存並套用");
   } catch (err) {
     console.error("Save rules error:", err);
     closeRuleModal();
   }
 }
 
-// 設定1 & 設定2：新增人員（僅對應當月份）
+// 新增人員
 function addNewStaff() {
-  updateTitle();
   const modal = document.getElementById('addStaffModal');
   const input = document.getElementById('newStaffNameInput');
   input.value = '';
@@ -1575,29 +1716,41 @@ function closeAddStaffModal() {
 function confirmAddNewStaff() {
   const input = document.getElementById('newStaffNameInput');
   const name = input.value.trim();
-  const cfg = getCurrentMonthConfig();
-
   if (!name) {
-    showToast("請輸入人員姓名");
+    showToast("請輸入人員姓名！");
     return;
   }
-  if (cfg.staffList.some(s => s.name === name)) {
-    showToast("此姓名已存在於當月份排班表中");
+  if (staffList.some(s => s.name === name)) {
+    showToast("此姓名已存在於排班表中！");
     return;
   }
-  cfg.staffList.push({ name: name, type: "normal", minRest: 0, maxRest: 0, enableLimits: false });
-  if (!cfg.schedule[name]) cfg.schedule[name] = {};
+
+  staffList.push({ name });
+  if (!shiftCycleMap[name]) {
+    shiftCycleMap[name] = ["", "休"];
+  }
+
+  // 為所有已建立月份補齊預設上限設定
+  Object.keys(monthRulesMap).forEach(k => {
+    if (monthRulesMap[k] && monthRulesMap[k].staffTargets && !monthRulesMap[k].staffTargets[name]) {
+      monthRulesMap[k].staffTargets[name] = { minRest: 0, maxRest: 8, enableLimits: true };
+    }
+  });
+
   closeAddStaffModal();
   initTable();
   runAudit();
-  showToast(`已於當月新增人員「${name}」`);
+  showToast(`已新增人員「${name}」`);
 }
 
+// 匯出/列印預覽
 function shareOrExport() {
   const tableContent = document.getElementById('mainTableArea').cloneNode(true);
   const auditContent = document.getElementById('mainAuditArea').cloneNode(true);
-  const titleText = `<h3 style="margin-bottom:10px;">苗栗店 - 麥德加專業饅頭 ${document.getElementById('displayYear').innerText} 年 ${document.getElementById('displayMonth').innerText} 月 輪休排班表</h3>`;
-  
+  const year = document.getElementById('displayYear').innerText;
+  const month = document.getElementById('displayMonth').innerText;
+  const titleText = `<h3 style="margin-bottom:10px;">苗栗店 - 麥德加專業饅頭 ${year} 年 ${month} 月 輪休排班表</h3>`;
+
   const printPreviewContent = document.getElementById('printPreviewContent');
   printPreviewContent.innerHTML = titleText;
   printPreviewContent.appendChild(tableContent);
@@ -1610,8 +1763,9 @@ function closePrintModal() {
   document.getElementById('printModal').style.display = 'none';
 }
 
+// 匯出 A4 橫向 PDF
 function downloadPDF() {
-  showToast("正在生成高解析度 A4 滿版排班表，請稍候...");
+  showToast("正在生成 A4 橫向排班表 PDF，請稍候...");
 
   const exportArea = document.getElementById('pdfExportArea');
   const tableContent = document.getElementById('mainTableArea').cloneNode(true);
@@ -1659,10 +1813,40 @@ function downloadPDF() {
       exportArea.innerHTML = '';
     }).catch(err => {
       console.error("PDF Export error:", err);
-      showToast("PDF 生成失敗，請重試");
+      showToast("PDF 生成失敗，請重試！");
     });
   }, 300);
 }
+
+// 頁面載入初始化（預設首頁為 1 月份）
+window.onload = function () {
+  document.getElementById('yearSelect').value = "115";
+  document.getElementById('monthSelect').value = "1";
+  updateTitle();
+
+  loadFromStorage();
+  ensureMonthRule(getMonthKey("115", "1"));
+  initTable();
+  runAudit();
+
+  document.getElementById('yearSelect').addEventListener('change', () => {
+    updateTitle();
+    ensureMonthRule();
+    initTable();
+    runAudit();
+  });
+
+  document.getElementById('monthSelect').addEventListener('change', () => {
+    updateTitle();
+    ensureMonthRule();
+    initTable();
+    runAudit();
+  });
+
+  document.getElementById('newStaffNameInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') confirmAddNewStaff();
+  });
+};
 </script>
 </body>
 </html>
